@@ -4,7 +4,7 @@ import { transcribe } from '../lib/providers.js';
 import { makeDocument } from '../lib/document.js';
 import { check } from '../lib/check.js';
 const at = (p) => new URL(`../${p}`, import.meta.url);
-const segments = await transcribe(await readFile(at('sample/call.wav')), 'audio/wav');
+const segments = await transcribe(await readFile(at('sample/call.mp3')), 'audio/mpeg');
 const result = await check(segments, makeDocument('the sample lease', await readFile(at('sample/lease.txt'), 'utf8')));
 console.log(result.summary, `(search: ${result.search})`);
 for (const i of result.items) console.log(`- ${i.verdict}: ${i.quote}\n    ${i.why}`);

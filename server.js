@@ -207,7 +207,7 @@ const routes = {
 };
 
 const TYPES = { '.html': 'text/html; charset=utf-8', '.css': 'text/css', '.js': 'text/javascript', '.svg': 'image/svg+xml', '.wav': 'audio/wav', '.mp3': 'audio/mpeg', '.txt': 'text/plain; charset=utf-8' };
-const ASSETS = { '/signin': 'public/account.html', '/signup': 'public/account.html', '/forgot': 'public/account.html', '/sample/lease.txt': 'sample/lease.txt', '/sample/call.wav': 'sample/call.wav' };
+const ASSETS = { '/signin': 'public/account.html', '/signup': 'public/account.html', '/forgot': 'public/account.html', '/sample/lease.txt': 'sample/lease.txt', '/sample/call.mp3': 'sample/call.mp3' };
 const SECURITY = {
   'content-security-policy': "default-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; media-src 'self' blob:; img-src 'self' data:; frame-ancestors 'none'; base-uri 'none'; form-action 'self'",
   'x-content-type-options': 'nosniff', 'referrer-policy': 'no-referrer', 'permissions-policy': 'microphone=(self), camera=(), geolocation=()',

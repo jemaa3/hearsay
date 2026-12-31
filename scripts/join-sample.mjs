@@ -1,3 +1,4 @@
+// Writes call.wav. The app uses a smaller MP3: ffmpeg -i sample/call.wav -b:a 48k -ar 24000 -ac 1 sample/call.mp3
 // Joins the parts into one WAV and writes the prepared example with exact timings.
 import { readFileSync as r, writeFileSync as w, rmSync } from 'node:fs';
 const dir = new URL('../sample/', import.meta.url);

@@ -306,4 +306,4 @@ async function refresh() {
 }
 await refresh().catch((e) => say($('status'), e.message, true));
 // Loaded whole, so jumping to a promise works without byte-range support.
-await Promise.all([api('/api/sample'), fetch('/sample/call.wav').then((r) => r.blob())]).then(([s, wav]) => show(s, URL.createObjectURL(wav))).catch((e) => say($('status'), e.message, true));
+await Promise.all([api('/api/sample'), fetch('/sample/call.mp3').then((r) => r.blob())]).then(([s, call]) => show(s, URL.createObjectURL(call))).catch((e) => say($('status'), e.message, true));

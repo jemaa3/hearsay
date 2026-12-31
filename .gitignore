@@ -3,3 +3,4 @@ data/
 *.tar.gz
 .env
 .claude/
+sample/call.wav
