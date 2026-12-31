@@ -48,6 +48,13 @@ test('full flow on the sample lease', async () => {
   assert.match(r.data.draft, /full deposit back/);
   assert.equal((await api('/api/speak', { id: r.data.id })).data.toString(), 'mp3');
 });
+test('the example travels inside the home page', async () => {
+  const sample = (await api('/api/sample')).data;
+  for (const path of ['/', '/index.html']) {
+    const html = await (await fetch(base + path)).text();
+    assert.deepEqual(JSON.parse(/id="sample">(.*?)<\/script>/s.exec(html)[1]), sample);
+  }
+});
 test('typed text works even when line numbers are off', async () => {
   const typed = segments.flatMap((s) => s.text.split(/(?<=[.?])\s+/)).map((text) => ({ text, speaker: 0 }));
   const r = await api('/api/check', { segments: typed, documentId: sampleId });

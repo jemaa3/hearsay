@@ -97,18 +97,26 @@ function cleanSegments(input) {
   return segs;
 }
 
+async function sampleCase() {
+  const live = await readFile(join(DATA, 'sample-live.json'), 'utf8').catch(() => null);
+  const s = JSON.parse(live || await readFile(join(HERE, 'sample/case.json'), 'utf8'));
+  if (live) return s;
+  const items = s.items.map((i) => ({ ...i, clause: sampleLease.clauses.find((c) => c.id === i.clauseId) || null }));
+  return { ...finish(items, sampleLease, 'prepared'), segments: s.segments, recorded: null };
+}
+// The example travels inside the page, so it shows without waiting for another request.
+async function withSample(html) {
+  const s = await sampleCase().catch((e) => { console.error('sample:', e.message); return null; });
+  const json = JSON.stringify(s).replace(/</g, '\\u003c');
+  return html.toString('utf8').replace('id="sample">null<', () => `id="sample">${json}<`);
+}
+
 const routes = {
   'GET /api/status': async (req) => {
     const [deepgram, pinecone, model, email] = await Promise.all([find('deepgram'), find('pinecone'), P.hasModel(), find('agentmail')]);
     return { user: userOf(req)?.email || null, sampleId: sampleLease.id, connectors: { deepgram: !!deepgram, pinecone: !!pinecone, model, email: !!email } };
   },
-  'GET /api/sample': async () => {
-    const live = await readFile(join(DATA, 'sample-live.json'), 'utf8').catch(() => null);
-    const s = JSON.parse(live || await readFile(join(HERE, 'sample/case.json'), 'utf8'));
-    if (live) return s;
-    const items = s.items.map((i) => ({ ...i, clause: sampleLease.clauses.find((c) => c.id === i.clauseId) || null }));
-    return { ...finish(items, sampleLease, 'prepared'), segments: s.segments, recorded: null };
-  },
+  'GET /api/sample': sampleCase,
   'POST /api/signup': async (req) => {
     const { email, password } = await readJson(req);
     validateEmail(cleanEmail(email)); // a typo shouldn't use up someone's codes
@@ -218,7 +226,7 @@ async function serveFile(path, res) {
   if (!ASSETS[path] && !rel.startsWith('public')) throw new HttpError(404, 'Not found');
   const data = await readFile(join(HERE, rel)).catch(() => { throw new HttpError(404, 'Not found'); });
   res.writeHead(200, { ...SECURITY, 'content-type': TYPES[extname(rel)] || 'application/octet-stream', 'cache-control': 'no-cache' });
-  res.end(data);
+  res.end(rel === join('public', 'index.html') ? await withSample(data) : data);
 }
 
 const NAMES = { deepgram: 'Deepgram', pinecone: 'Pinecone', openrouter: 'The language model', agentmail: 'The email service' };
