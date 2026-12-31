@@ -5,6 +5,8 @@ const player = new Audio();
 const voice = new Audio();
 let status = { connectors: {} };
 let stopAt = null;
+let shown = null; // the results on screen
+let sound = false; // whether their recording has loaded
 let spoken = null; // { segments, url } from a recording
 let voiceToken = 0;
 
@@ -37,6 +39,7 @@ function tick() {
   onTick(player.currentTime);
 }
 function playClip(item) {
+  if (!sound) return;
   stopVoice();
   stopAt = item.end + 0.15;
   player.currentTime = item.start;
@@ -94,7 +97,7 @@ function timeline(data, pick) {
   const head = el('div', { className: 'head' });
   bar.append(head);
   const caption = el('p', { className: 'caption' }, `${clock(total)} long. Pick a coloured block to hear that promise.`);
-  const play = el('button', { type: 'button', onclick: () => { if (player.paused) { stopVoice(); stopAt = null; player.play().catch(() => {}); } else player.pause(); } }, 'Play the conversation');
+  const play = el('button', { type: 'button', className: 'sound', disabled: !sound, onclick: () => { if (player.paused) { stopVoice(); stopAt = null; player.play().catch(() => {}); } else player.pause(); } }, 'Play the conversation');
   onState = () => { play.textContent = player.paused ? 'Play the conversation' : 'Pause'; };
   onTick = (t) => {
     head.style.left = `${Math.min(100, (t / total) * 100)}%`;
@@ -126,19 +129,21 @@ function detail(item, data, timed) {
     steps(item, data),
     el('div', { className: 'sides' },
       el('div', { className: 'said' }, el('h3', {}, 'They said'), el('blockquote', {}, item.quote),
-        timed ? el('button', { type: 'button', onclick: () => playClip(item) }, `Hear it (${clock(item.start)})`) : null),
+        timed ? el('button', { type: 'button', className: 'sound', disabled: !sound, onclick: () => playClip(item) }, `Hear it (${clock(item.start)})`) : null),
       el('div', { className: 'written' }, el('h3', {}, 'The paperwork says'),
         item.clause ? el('blockquote', {}, ...clauseWithMark(item)) : el('blockquote', { className: 'none' }, 'Nothing found about this.'))),
   ];
 }
 
-function show(data, audioUrl) {
+// audio is an address, or a promise of one: the results show straight away and the sound follows.
+function show(data, audio) {
+  shown = data;
+  sound = false;
   stopVoice();
   player.pause();
   stopAt = null;
   onTick = onState = () => {};
-  const timed = audioUrl && data.segments.every((s) => s.end !== null);
-  if (timed) player.src = audioUrl;
+  const timed = audio && data.segments.every((s) => s.end !== null);
   const origin = data.id ? `Checked against ${data.document}`
     : data.recorded ? `Example: an acted call, checked live on a Sprite on ${data.recorded}`
     : 'Example: an acted call, with answers prepared in advance';
@@ -178,6 +183,12 @@ function show(data, audioUrl) {
   ];
   if (data.items.length) pick(data.items.find((i) => i.verdict === 'contradicts') || data.items[0]);
   $('case').replaceChildren(...parts.filter(Boolean));
+  if (timed) Promise.resolve(audio).then((url) => {
+    if (shown !== data) return;
+    player.src = url;
+    sound = true;
+    for (const b of document.querySelectorAll('.sound')) b.disabled = false;
+  }).catch(() => { if (shown === data) line.caption.textContent = 'The recording didn\'t load. Refresh the page to hear it.'; });
 }
 
 function draft(data) {
@@ -304,6 +315,15 @@ async function refresh() {
   if (!$('wired').children.length) $('wired').append(el('span', { className: 'wire off' }, 'Example only: no services connected'));
   await listPaperwork();
 }
-await refresh().catch((e) => say($('status'), e.message, true));
 // Loaded whole, so jumping to a promise works without byte-range support.
-await Promise.all([api('/api/sample'), fetch('/sample/call.mp3').then((r) => r.blob())]).then(([s, call]) => show(s, URL.createObjectURL(call))).catch((e) => say($('status'), e.message, true));
+async function loadCall() {
+  const r = await fetch('/sample/call.mp3');
+  if (!r.ok) throw new Error('No recording');
+  return URL.createObjectURL(await r.blob());
+}
+async function showExample() {
+  const example = JSON.parse($('sample').textContent) || await api('/api/sample');
+  if (!shown) show(example, loadCall());
+}
+showExample().catch((e) => say($('status'), e.message, true));
+refresh().catch((e) => say($('status'), e.message, true));
