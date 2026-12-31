@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hearsay: they said it, is it in writing?</title>
+<meta name="description" content="Checks what someone told you against what the paperwork says.">
+<link rel="icon" href="/icon.svg">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&display=swap">
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<a class="skip" href="#case">Skip to the results</a>
+<header class="bar">
+  <a class="brand" href="/"><img src="/icon.svg" alt="" width="36" height="36"><span><b>Hearsay</b><small>promise checker</small></span></a>
+  <div class="wires" id="wired" role="group" aria-label="Services connected to this Sprite"></div>
+  <nav class="account" aria-label="Your account">
+    <span id="guest"><a href="/signin">Sign in</a><a class="button" href="/signup">Sign up</a></span>
+    <span id="member" hidden><span id="email"></span><button type="button" class="link" id="signout">Sign out</button></span>
+  </nav>
+</header>
+<main>
+  <section class="intro">
+    <div>
+      <h1>They said it. Is it in writing?</h1>
+      <p>Hearsay listens to a conversation, reads the paperwork, and shows you the exact words that back each promise up, or don't.</p>
+    </div>
+    <button type="button" class="primary" id="try">Check a promise</button>
+  </section>
+
+  <section id="case" tabindex="-1" aria-label="Results"></section>
+
+  <section class="panel maker" id="maker" aria-labelledby="maker-h">
+    <h2 id="maker-h">Check a promise</h2>
+    <form id="form">
+      <fieldset>
+        <legend>What were you told?</legend>
+        <label class="sr" for="said">What you were told</label>
+        <textarea id="said" rows="4" maxlength="4000" placeholder="You can keep a cat, no problem."></textarea>
+        <div class="row">
+          <button type="button" id="record">Record</button>
+          <button type="button" id="pick">Use a recording</button>
+          <input type="file" id="audio" accept="audio/*,video/mp4,video/webm" hidden>
+        </div>
+        <p class="note" id="heard">Recordings go to Deepgram to be written down. Hearsay doesn't keep them. Ask before you record someone.</p>
+      </fieldset>
+      <fieldset>
+        <legend>Which paperwork?</legend>
+        <label class="sr" for="doc">Paperwork</label>
+        <select id="doc"></select>
+        <p class="note"><a href="/sample/lease.txt" target="_blank" rel="noopener">Read the sample lease</a></p>
+        <p class="note" id="join"><a href="/signup">Sign up</a> to check your own paperwork.</p>
+        <div id="own" hidden>
+          <div class="row"><button type="button" id="addDoc">Add paperwork</button><button type="button" id="removeDoc" hidden>Remove this file</button></div>
+          <input type="file" id="docFile" accept=".pdf,.txt,.md" hidden>
+          <p class="note" id="docNote">PDF or text. Only your account can open it. The text goes to Pinecone and a free AI model to be checked, so leave out anything confidential.</p>
+        </div>
+      </fieldset>
+      <button class="primary" id="go">Check it</button>
+      <p class="status" id="status" role="status"></p>
+    </form>
+  </section>
+</main>
+<footer>
+  <p>Hearsay compares words. It doesn't give legal advice.</p>
+</footer>
+<script type="module" src="/app.js"></script>
+</body>
+</html>

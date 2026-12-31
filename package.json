@@ -1,0 +1,10 @@
+{
+  "name": "hearsay",
+  "version": "1.0.0",
+  "description": "Checks what someone told you against what the paperwork says.",
+  "type": "module",
+  "private": true,
+  "license": "MIT",
+  "engines": { "node": ">=20" },
+  "scripts": { "start": "node server.js", "test": "node --test test/*.test.js" }
+}

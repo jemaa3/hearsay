@@ -1,0 +1,116 @@
+{
+ "segments": [
+  {
+   "text": "Before I sign, can I check a few things with you?",
+   "speaker": 1,
+   "start": 0,
+   "end": 3.85
+  },
+  {
+   "text": "Of course. The rent is twelve hundred dollars a month, and it stays there for the whole year.",
+   "speaker": 0,
+   "start": 4.2,
+   "end": 10.96
+  },
+  {
+   "text": "And the deposit?",
+   "speaker": 1,
+   "start": 11.31,
+   "end": 12.99
+  },
+  {
+   "text": "You'll get your full deposit back when you leave.",
+   "speaker": 0,
+   "start": 13.34,
+   "end": 16.59
+  },
+  {
+   "text": "I have a small dog. Is that okay?",
+   "speaker": 1,
+   "start": 16.93,
+   "end": 20.56
+  },
+  {
+   "text": "A small dog is fine, don't worry about it.",
+   "speaker": 0,
+   "start": 20.91,
+   "end": 24.63
+  },
+  {
+   "text": "What if I need to move out early?",
+   "speaker": 1,
+   "start": 24.97,
+   "end": 27.36
+  },
+  {
+   "text": "Just give me thirty days' notice and you can go.",
+   "speaker": 0,
+   "start": 27.71,
+   "end": 31
+  },
+  {
+   "text": "And the broken bedroom window?",
+   "speaker": 1,
+   "start": 31.35,
+   "end": 33.69
+  },
+  {
+   "text": "I'll have that window fixed before you move in.",
+   "speaker": 0,
+   "start": 34.04,
+   "end": 37.18
+  }
+ ],
+ "items": [
+  {
+   "id": "p1",
+   "quote": "The rent is twelve hundred dollars a month, and it stays there for the whole year.",
+   "start": 4.2,
+   "end": 10.96,
+   "verdict": "matches",
+   "clauseId": "c3",
+   "clauseQuote": "Rent will not increase during the twelve-month term.",
+   "why": "The lease sets the same rent and keeps it fixed for the year."
+  },
+  {
+   "id": "p3",
+   "quote": "You'll get your full deposit back when you leave.",
+   "start": 13.34,
+   "end": 16.59,
+   "verdict": "contradicts",
+   "clauseId": "c4",
+   "clauseQuote": "A cleaning fee of $300 is non-refundable and will be deducted from the deposit",
+   "why": "$300 is always taken out, so you would not get the full deposit back."
+  },
+  {
+   "id": "p5",
+   "quote": "A small dog is fine, don't worry about it.",
+   "start": 20.91,
+   "end": 24.63,
+   "verdict": "contradicts",
+   "clauseId": "c6",
+   "clauseQuote": "No animals of any kind may be kept at the property",
+   "why": "The lease bans every animal, including a small dog."
+  },
+  {
+   "id": "p7",
+   "quote": "Just give me thirty days' notice and you can go.",
+   "start": 27.71,
+   "end": 31,
+   "verdict": "contradicts",
+   "clauseId": "c5",
+   "clauseQuote": "sixty (60) days' written notice and paying a fee equal to one month's rent",
+   "why": "You need 60 days in writing, and there is a fee."
+  },
+  {
+   "id": "p9",
+   "quote": "I'll have that window fixed before you move in.",
+   "start": 34.04,
+   "end": 37.18,
+   "verdict": "not_in_writing",
+   "clauseId": null,
+   "clauseQuote": null,
+   "why": "The lease does not mention the bedroom window or a date to fix it."
+  }
+ ]
+}

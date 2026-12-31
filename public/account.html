@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sign in to Hearsay</title>
+<link rel="icon" href="/icon.svg">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&display=swap">
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<header class="bar"><a class="brand" href="/"><img src="/icon.svg" alt="" width="36" height="36"><span><b>Hearsay</b><small>promise checker</small></span></a></header>
+<main class="gate">
+  <div class="panel">
+    <h1 id="title">Sign in</h1>
+    <p id="lead"></p>
+    <form id="form" method="post">
+      <div id="emailRow">
+        <label for="email">Email</label>
+        <input id="email" name="email" type="email" autocomplete="username" maxlength="254">
+      </div>
+      <div id="codeRow" hidden>
+        <label for="code">6-digit code</label>
+        <input id="code" name="code" inputmode="numeric" autocomplete="one-time-code" maxlength="9">
+      </div>
+      <div id="passwordRow">
+        <label for="password" id="passwordLabel">Password</label>
+        <input id="password" name="password" type="password" maxlength="200" aria-describedby="hint">
+        <p class="note" id="hint">At least 8 characters.</p>
+        <label class="tick"><input type="checkbox" id="reveal"> Show password</label>
+      </div>
+      <button class="primary" id="go">Sign in</button>
+      <p class="status" id="status" role="status"></p>
+    </form>
+    <div class="row" id="again" hidden><button type="button" class="link" id="resend">Send a new code</button><button type="button" class="link" id="restart">Use a different email</button></div>
+    <p class="swap" id="forgot"><a href="/forgot">Forgot password?</a></p>
+    <p class="swap" id="swap"></p>
+  </div>
+</main>
+<script type="module" src="/account.js"></script>
+</body>
+</html>
